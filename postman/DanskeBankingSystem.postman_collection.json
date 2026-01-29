@@ -1,0 +1,638 @@
+{
+  "info": {
+    "name": "Danske Banking System API",
+    "description": "Complete API test collection for Danske Banking System\n\nBase URL: http://localhost:8080\n\nEndpoints:\n1. POST /api/customers - Create customer\n2. PUT /api/customers/{id} - Update customer (with optional assignment)\n3. GET /api/customers - Get by ID or search\n\nTest Data:\n- 3 customers created on startup (IDs: 1, 2, 3)\n- John Doe (35, Vilnius, Lithuania)\n- Jane Smith (42, Brno/Ostrava, Czech Republic)\n- Michael Johnson (28, Vilnius, Lithuania)\n- 4 accounts created on startup",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. CREATE Customer",
+      "item": [
+        {
+          "name": "Create Individual Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Tomas\",\n  \"lastName\": \"Kazlauskas\",\n  \"email\": \"tomas.kazlauskas@example.lt\",\n  \"phoneNumber\": \"+37060012345\",\n  \"dateOfBirth\": \"1995-06-15\",\n  \"isActive\": true,\n  \"customerType\": \"INDIVIDUAL\",\n  \"nationalId\": \"39506151234\",\n  \"addresses\": [\n    {\n      \"street\": \"Gedimino prospektas\",\n      \"houseNumber\": \"9\",\n      \"apartmentNumber\": \"5A\",\n      \"city\": \"Vilnius\",\n      \"postalCode\": \"01103\",\n      \"country\": \"Lithuania\",\n      \"isPrimary\": true\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"]
+            },
+            "description": "Creates a new Lithuanian individual customer.\n\nExpected: 201 Created\nResponse includes customer ID, age (calculated from dateOfBirth), and address ID.\n\nNote: Save the IDs from response for update tests!"
+          }
+        },
+        {
+          "name": "Create Private Customer - Multiple Addresses",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Ona\",\n  \"lastName\": \"Petraitė\",\n  \"email\": \"ona.petraite@verslai.lt\",\n  \"phoneNumber\": \"+37062298765\",\n  \"dateOfBirth\": \"1985-03-20\",\n  \"isActive\": true,\n  \"customerType\": \"PRIVATE\",\n  \"taxId\": \"LT123456789\",\n  \"addresses\": [\n    {\n      \"street\": \"Konstitucijos prospektas\",\n      \"houseNumber\": \"20\",\n      \"city\": \"Vilnius\",\n      \"postalCode\": \"09308\",\n      \"country\": \"Lithuania\",\n      \"isPrimary\": true\n    },\n    {\n      \"street\": \"Savanorių prospektas\",\n      \"houseNumber\": \"15\",\n      \"city\": \"Kaunas\",\n      \"postalCode\": \"44255\",\n      \"country\": \"Lithuania\",\n      \"isPrimary\": false\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"]
+            },
+            "description": "Creates a PRIVATE type customer with two addresses in different Lithuanian cities."
+          }
+        },
+        {
+          "name": "Create Public Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Valdas\",\n  \"lastName\": \"Adamkus\",\n  \"email\": \"valdas.adamkus@gov.lt\",\n  \"phoneNumber\": \"+37065543210\",\n  \"dateOfBirth\": \"1970-11-05\",\n  \"isActive\": true,\n  \"customerType\": \"PUBLIC\",\n  \"nationalId\": \"37011051234\",\n  \"addresses\": [\n    {\n      \"street\": \"S. Daukanto aikštė\",\n      \"houseNumber\": \"3\",\n      \"city\": \"Vilnius\",\n      \"postalCode\": \"01122\",\n      \"country\": \"Lithuania\",\n      \"isPrimary\": true\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"]
+            },
+            "description": "Creates a PUBLIC type customer."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. UPDATE Customer",
+      "item": [
+        {
+          "name": "Update Customer - Change Email",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Tomas\",\n  \"lastName\": \"Kazlauskas\",\n  \"email\": \"tomas.updated@example.lt\",\n  \"phoneNumber\": \"+37060012345\",\n  \"dateOfBirth\": \"1995-06-15\",\n  \"customerType\": \"INDIVIDUAL\",\n  \"addresses\": [\n    {\n      \"id\": 5,\n      \"street\": \"Gedimino prospektas\",\n      \"houseNumber\": \"9\",\n      \"apartmentNumber\": \"5A\",\n      \"city\": \"Vilnius\",\n      \"postalCode\": \"01103\",\n      \"country\": \"Lithuania\",\n      \"isPrimary\": true\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/4",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "4"]
+            },
+            "description": "Updates customer email.\n\nIMPORTANT: Replace address 'id: 5' with the actual ID from your create response!\n\nSteps:\n1. Create customer first\n2. Copy the address ID from response\n3. Use that ID here"
+          }
+        },
+        {
+          "name": "Update Customer - Add Second Address",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Tomas\",\n  \"lastName\": \"Kazlauskas\",\n  \"email\": \"tomas.updated@example.lt\",\n  \"phoneNumber\": \"+37060012345\",\n  \"dateOfBirth\": \"1995-06-15\",\n  \"customerType\": \"INDIVIDUAL\",\n  \"addresses\": [\n    {\n      \"id\": 5,\n      \"street\": \"Gedimino prospektas\",\n      \"houseNumber\": \"9\",\n      \"city\": \"Vilnius\",\n      \"country\": \"Lithuania\",\n      \"isPrimary\": true\n    },\n    {\n      \"street\": \"Taikos prospektas\",\n      \"houseNumber\": \"141\",\n      \"city\": \"Klaipėda\",\n      \"postalCode\": \"94101\",\n      \"country\": \"Lithuania\",\n      \"isPrimary\": false\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/4",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "4"]
+            },
+            "description": "Adds a second address (vacation home in Klaipėda).\n\nFirst address (with ID) is kept.\nSecond address (no ID) is created.\n\nReplace 'id: 5' with real address ID!"
+          }
+        },
+        {
+          "name": "Update Customer - Remove Address",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Tomas\",\n  \"lastName\": \"Kazlauskas\",\n  \"email\": \"tomas.updated@example.lt\",\n  \"phoneNumber\": \"+37060012345\",\n  \"customerType\": \"INDIVIDUAL\",\n  \"addresses\": [\n    {\n      \"id\": 5,\n      \"street\": \"Gedimino prospektas\",\n      \"houseNumber\": \"9\",\n      \"city\": \"Vilnius\",\n      \"country\": \"Lithuania\",\n      \"isPrimary\": true\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/4",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "4"]
+            },
+            "description": "Removes the second address (smart merge).\n\nOnly includes first address - second gets deleted."
+          }
+        },
+        {
+          "name": "Update Customer - Modify Address",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Tomas\",\n  \"lastName\": \"Kazlauskas\",\n  \"email\": \"tomas.updated@example.lt\",\n  \"phoneNumber\": \"+37060012345\",\n  \"customerType\": \"INDIVIDUAL\",\n  \"addresses\": [\n    {\n      \"id\": 5,\n      \"street\": \"Laisvės alėja\",\n      \"houseNumber\": \"60\",\n      \"city\": \"Kaunas\",\n      \"postalCode\": \"44309\",\n      \"country\": \"Lithuania\",\n      \"isPrimary\": true\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/4",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "4"]
+            },
+            "description": "Updates address fields (moved from Vilnius to Kaunas).\n\nAddress ID stays the same - fields are updated."
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. GET Customers",
+      "item": [
+        {
+          "name": "Get Customer by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers?id=1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Customer ID"
+                }
+              ]
+            },
+            "description": "Gets John Doe (ID: 1) from test data.\n\nExpected: 200 OK\nShows: age: 35, city: Vilnius, numberOfAccounts: 2"
+          }
+        },
+        {
+          "name": "Search by City - Vilnius",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers?searchTerm=Vilnius&page=0&size=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"],
+              "query": [
+                {
+                  "key": "searchTerm",
+                  "value": "Vilnius"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Searches customers in Vilnius.\n\nExpected: Finds John Doe and Michael Johnson (both in Vilnius)."
+          }
+        },
+        {
+          "name": "Search by Last Name - Smith",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers?searchTerm=Smith&page=0&size=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"],
+              "query": [
+                {
+                  "key": "searchTerm",
+                  "value": "Smith"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Searches by last name.\n\nExpected: Finds Jane Smith."
+          }
+        },
+        {
+          "name": "Search by First Name - John",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers?searchTerm=John&page=0&size=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"],
+              "query": [
+                {
+                  "key": "searchTerm",
+                  "value": "John"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Searches by first name.\n\nExpected: Finds John Doe and Michael Johnson."
+          }
+        },
+        {
+          "name": "Search by Age - 35",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers?searchTerm=35&page=0&size=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"],
+              "query": [
+                {
+                  "key": "searchTerm",
+                  "value": "35"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Searches by age (calculated from dateOfBirth).\n\nExpected: Finds John Doe (age 35)."
+          }
+        },
+        {
+          "name": "Search by Street - Main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers?searchTerm=Main&page=0&size=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"],
+              "query": [
+                {
+                  "key": "searchTerm",
+                  "value": "Main"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Searches by street name.\n\nExpected: Finds customers on Main Street."
+          }
+        },
+        {
+          "name": "Get All Customers (Empty Search)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers?page=0&size=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Gets all customers (empty search term).\n\nExpected: Returns 3 test customers + any you created."
+          }
+        },
+        {
+          "name": "Pagination - Page 1, Size 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers?searchTerm=&page=1&size=2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"],
+              "query": [
+                {
+                  "key": "searchTerm",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Tests pagination - gets page 1 (second page) with 2 customers per page."
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. ASSIGN Customer to Account",
+      "item": [
+        {
+          "name": "Assign Customer to Account",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Tomas\",\n  \"lastName\": \"Kazlauskas\",\n  \"email\": \"tomas.updated@example.lt\",\n  \"phoneNumber\": \"+37060012345\",\n  \"customerType\": \"INDIVIDUAL\",\n  \"addresses\": [\n    {\n      \"id\": 5,\n      \"street\": \"Gedimino prospektas\",\n      \"houseNumber\": \"9\",\n      \"city\": \"Vilnius\",\n      \"country\": \"Lithuania\",\n      \"isPrimary\": true\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/4?assignToAccountId=3",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "4"],
+              "query": [
+                {
+                  "key": "assignToAccountId",
+                  "value": "3",
+                  "description": "Account ID (3 = BUSINESS account from test data)"
+                }
+              ]
+            },
+            "description": "Assigns customer to account using query parameter.\n\nExpected: 200 OK\nResponse shows numberOfAccounts increased.\n\nTest data accounts:\n- Account 1: CHECKING\n- Account 2: SAVINGS\n- Account 3: BUSINESS\n- Account 4: CHECKING"
+          }
+        },
+        {
+          "name": "Assign to Second Account",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Tomas\",\n  \"lastName\": \"Kazlauskas\",\n  \"email\": \"tomas.updated@example.lt\",\n  \"phoneNumber\": \"+37060012345\",\n  \"customerType\": \"INDIVIDUAL\",\n  \"addresses\": [\n    {\n      \"id\": 5,\n      \"street\": \"Gedimino prospektas\",\n      \"city\": \"Vilnius\",\n      \"country\": \"Lithuania\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/4?assignToAccountId=2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "4"],
+              "query": [
+                {
+                  "key": "assignToAccountId",
+                  "value": "2",
+                  "description": "Account 2 = SAVINGS account"
+                }
+              ]
+            },
+            "description": "Assigns same customer to a different account.\n\nCustomer can have multiple accounts.\n\nExpected: numberOfAccounts = 2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. ERROR Cases",
+      "item": [
+        {
+          "name": "ERROR - Customer Not Found (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers?id=999",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "999"
+                }
+              ]
+            },
+            "description": "Tests error handling for non-existent customer.\n\nExpected: 404 Not Found\nMessage: 'Customer not found with id: 999'"
+          }
+        },
+        {
+          "name": "ERROR - Duplicate Customer (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phoneNumber\": \"+37067787677\",\n  \"dateOfBirth\": \"1989-05-15\",\n  \"customerType\": \"INDIVIDUAL\",\n  \"addresses\": [\n    {\n      \"street\": \"Test\",\n      \"city\": \"Vilnius\",\n      \"country\": \"Lithuania\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"]
+            },
+            "description": "Tries to create duplicate customer (John Doe already exists in test data).\n\nExpected: 409 Conflict\nMessage: 'Customer with same name, lastname, email and phone number already exists'"
+          }
+        },
+        {
+          "name": "ERROR - Validation Failed (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"\",\n  \"lastName\": \"Test\",\n  \"email\": \"invalid-email\",\n  \"phoneNumber\": \"+37060012345\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"]
+            },
+            "description": "Tests validation errors.\n\nExpected: 400 Bad Request\nShows field errors:\n- firstName (required)\n- email (invalid)\n- customerType (required)\n- addresses (required)"
+          }
+        },
+        {
+          "name": "ERROR - Invalid Address ID (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Tomas\",\n  \"lastName\": \"Kazlauskas\",\n  \"email\": \"tomas@example.lt\",\n  \"phoneNumber\": \"+37060012345\",\n  \"customerType\": \"INDIVIDUAL\",\n  \"addresses\": [\n    {\n      \"id\": 999,\n      \"street\": \"Test\",\n      \"city\": \"Vilnius\",\n      \"country\": \"Lithuania\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/4",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "4"]
+            },
+            "description": "Tests invalid address ID in update.\n\nExpected: 404 Not Found\nMessage: 'Address with ID 999 not found for customer 4'"
+          }
+        },
+        {
+          "name": "ERROR - Duplicate Assignment (409)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phoneNumber\": \"+37067787677\",\n  \"customerType\": \"INDIVIDUAL\",\n  \"addresses\": [\n    {\n      \"id\": 1,\n      \"street\": \"Main Street\",\n      \"city\": \"Vilnius\",\n      \"country\": \"Lithuania\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/1?assignToAccountId=1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "1"],
+              "query": [
+                {
+                  "key": "assignToAccountId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Tries to assign customer to account they're already assigned to.\n\nJohn Doe (ID 1) is already assigned to Account 1 in test data.\n\nExpected: 409 Conflict\nMessage: 'Customer is already assigned to this account'"
+          }
+        },
+        {
+          "name": "ERROR - Account Not Found (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Tomas\",\n  \"lastName\": \"Kazlauskas\",\n  \"email\": \"tomas@example.lt\",\n  \"phoneNumber\": \"+37060012345\",\n  \"customerType\": \"INDIVIDUAL\",\n  \"addresses\": [\n    {\n      \"id\": 5,\n      \"street\": \"Test\",\n      \"city\": \"Vilnius\",\n      \"country\": \"Lithuania\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/4?assignToAccountId=999",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "4"],
+              "query": [
+                {
+                  "key": "assignToAccountId",
+                  "value": "999"
+                }
+              ]
+            },
+            "description": "Tests assignment to non-existent account.\n\nExpected: 404 Not Found\nMessage: 'Account not found with id: 999'"
+          }
+        }
+      ]
+    }
+  ]
+}
